@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09070f">
+<title>VIBE MUSIC — Luxury Edition</title>
+<style>
+:root{--bg:#09070f;--panel:#15101f;--panel2:#20142d;--purple:#a855f7;--violet:#7c3aed;--pink:#d946ef;--muted:#a99bb8;--line:#30213f}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 18px 190px;background:radial-gradient(ellipse at 80% 0%,#241039 0%,#09070f 43%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;color:white}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.brandmark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#d946ef,#6d28d9);box-shadow:0 0 25px #9333ea77}
+.logo{font-size:22px;font-weight:900;letter-spacing:1.4px}.sub{font-size:11px;color:#c5a6df;margin-top:4px;letter-spacing:1px}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff18;font-size:18px}
+.search{width:100%;margin:24px 0 20px;padding:15px 18px;border:1px solid #ffffff12;border-radius:18px;background:#ffffff0d;color:white;outline:none}
+.search:focus,.urlbox:focus{border-color:var(--purple)}
+.hero{position:relative;overflow:hidden;padding:26px 23px;border-radius:25px;background:linear-gradient(125deg,#59218b,#241039 65%,#120c1d);border:1px solid #bd75ff33;box-shadow:0 15px 45px #0007}
+.hero:after{content:"♫";position:absolute;right:18px;top:8px;font-size:130px;color:#ffffff12;transform:rotate(-15deg)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#e3b8ff;text-transform:uppercase}.hero h1{font-size:29px;line-height:1.12;margin:13px 0 9px;max-width:230px}.hero p{color:#e0cce9;font-size:13px;line-height:1.5;max-width:220px}
+.primary{padding:13px 20px;border-radius:30px;background:linear-gradient(100deg,#c026d3,#7c3aed);font-weight:700;box-shadow:0 7px 22px #9333ea55}
+.section{margin-top:27px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section h3{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.upload{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;background:#241532;border:1px solid #8b5cf655;color:#e6c9ff;font-size:13px}
+input[type=file]{display:none}
+.urlrow{display:flex;gap:8px}.urlbox{min-width:0;flex:1;padding:13px 14px;border-radius:14px;background:#17111f;border:1px solid var(--line);color:white;outline:none}.urlrow button{padding:0 17px;border-radius:14px;background:#7c3aed;font-weight:bold}
+.playlists{display:flex;gap:13px;overflow:auto;padding-bottom:5px;scrollbar-width:none}.playlists::-webkit-scrollbar{display:none}
+.card{min-width:142px;padding:10px;border-radius:18px;background:linear-gradient(160deg,#21172e,#120e19);border:1px solid #ffffff0c}
+.art{height:116px;border-radius:13px;display:grid;place-items:center;font-size:39px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#e879f9,#6d28d9 38%,#160d26 78%)}
+.art.a2{background:radial-gradient(circle at 65% 20%,#c4b5fd,#4c1d95 42%,#101020 80%)}
+.art.a3{background:radial-gradient(circle at 40% 25%,#f0abfc,#86198f 38%,#170b25 80%)}
+.card b{display:block;margin:10px 2px 3px;font-size:13px}.card small{color:var(--muted);font-size:11px}
+.song{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff10}
+.playlist-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.playlist-tools input{min-width:0;flex:1;padding:12px;border-radius:13px;background:#17111f;border:1px solid var(--line);color:white}.playlist-chip{display:inline-flex;align-items:center;gap:8px;margin:5px 6px 5px 0;padding:10px 13px;border-radius:14px;background:#241532;border:1px solid #8b5cf644;color:#e6c9ff;font-size:12px}.playlist-chip button{background:none;color:#e6c9ff;padding:0 2px;font-size:15px}
+.songart{width:49px;height:49px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(145deg,#a855f7,#241039);font-size:21px}
+.songinfo{flex:1;min-width:0}.songinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.songinfo small{color:var(--muted);font-size:11px}
+.smallbtn{background:#ffffff10;border:1px solid #ffffff14;border-radius:50%;width:36px;height:36px;font-size:15px}.smallbtn.active{color:#e879f9}
+#status{font-size:11px;color:#c99be8;margin-top:14px;min-height:15px}
+.player{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:14px 18px 22px;background:linear-gradient(180deg,#1a1025f5,#100b18 75%);border-top:1px solid #9d4edd55;box-shadow:0 -12px 35px #0008}
+.playerTop{display:flex;align-items:center;gap:11px}.miniart{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#c026d3,#4c1d95);font-size:23px;flex-shrink:0}
+.trackmeta{flex:1;min-width:0}.trackmeta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackmeta small{color:var(--muted);font-size:11px}
+.playerActions{display:flex;align-items:center;gap:8px}.playcircle{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#c026d3,#7c3aed);font-size:17px}
+.seek{width:100%;accent-color:#c026d3;margin:13px 0 4px}.times{display:flex;justify-content:space-between;color:#a99bb8;font-size:10px}
+.bottomnav{display:flex;justify-content:space-around;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff0d}
+.bottomnav button{background:none;color:#a99bb8;font-size:11px;display:grid;gap:4px;justify-items:center}.bottomnav button span{font-size:18px}.bottomnav button.active{color:#d8a5ff}
+#fullPlayer{position:fixed;z-index:10;inset:0;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 15%,#48206b,#120b1c 48%,#08070d);padding:22px 24px 35px}
+#fullPlayer.open{display:block}.fullhead{display:flex;justify-content:space-between;align-items:center;color:#e9d5ff;font-size:12px;letter-spacing:1.5px}
+.bigart{width:min(76vw,330px);aspect-ratio:1;margin:40px auto 30px;border-radius:27px;display:grid;place-items:center;font-size:100px;background:radial-gradient(circle at 30% 25%,#f0abfc,#9333ea 35%,#241039 76%);box-shadow:0 20px 65px #a855f755, inset 0 0 35px #ffffff20;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px);box-shadow:0 27px 75px #a855f777}}
+.fulltitle{text-align:center;font-size:22px;margin:0 0 7px}.fullartist{text-align:center;color:#c4a7d8;font-size:13px}
+.visualizer{height:42px;display:flex;align-items:center;justify-content:center;gap:4px;margin:20px auto}.visualizer i{display:block;width:4px;border-radius:8px;background:linear-gradient(#f0abfc,#7c3aed);height:10px;animation:wave .8s ease-in-out infinite alternate}.visualizer i:nth-child(2n){animation-delay:.2s}.visualizer i:nth-child(3n){animation-delay:.4s}
+@keyframes wave{to{height:38px}}
+.fullcontrols{display:flex;justify-content:center;align-items:center;gap:28px;margin:25px 0}.fullcontrols button{background:none;font-size:24px}.fullcontrols .playcircle{font-size:22px}
+.closebtn{width:38px;height:38px;border-radius:50%;background:#ffffff14;font-size:18px}
+@media(min-width:700px){body{max-width:650px;margin:auto}.player{left:50%;transform:translateX(-50%);max-width:650px;border-radius:20px 20px 0 0}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+<header>
+ <div class="brand"><div class="brandmark">♫</div><div><div class="logo">VIBE MUSIC</div><div class="sub">FEEL THE MUSIC</div></div></div>
+ <button class="iconbtn" onclick="setStatus('Pengaturan akan hadir pada pembaruan berikutnya.')">⚙</button>
+</header>
+
+<input class="search" id="search" placeholder="⌕  Cari lagu atau artis...">
+
+<section class="hero">
+ <div class="eyebrow">Your sound. Your vibe.</div>
+ <h1>Good Music.<br>Better Mood.</h1>
+ <p>Temukan irama yang menemani setiap suasana.</p>
+ <button class="primary" onclick="document.getElementById('files').click()">＋ Tambah Musik</button>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><h3>Perpustakaan Musik</h3><span class="muted">LOKAL</span></div>
+ <label class="upload" for="files">▣　Pilih MP3 dari HP</label>
+ <input type="file" id="files" accept="audio/*" multiple>
+ <label class="upload" for="covers" style="margin:10px 0 0 8px">▧　Pilih Cover</label>
+ <input type="file" id="covers" accept="image/*">
+ <p class="muted">Pilih satu atau beberapa file audio. File lokal perlu dipilih ulang setelah halaman dimuat ulang.</p>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><h3>Streaming Online</h3><span class="muted">URL AUDIO</span></div>
+ <div class="urlrow"><input class="urlbox" id="onlineUrl" placeholder="Tempel URL audio langsung..."><button onclick="addOnline()">Putar</button></div>
+ <p class="muted">Gunakan URL audio langsung yang legal dan mendukung pemutaran di browser.</p>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><h3>Kurasi Vibe</h3><span class="muted">PILIHAN</span></div>
+ <div class="playlists">
+  <div class="card"><div class="art">♛</div><b>Top Hits</b><small>Energi terbaik</small></div>
+  <div class="card"><div class="art a2">☾</div><b>Midnight Mood</b><small>Temani malam</small></div>
+  <div class="card"><div class="art a3">✦</div><b>Chill Sessions</b><small>Lebih santai</small></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><h3>Playlist Saya</h3><span class="muted">KOLEKSI</span></div>
+ <div class="playlist-tools">
+  <input id="playlistName" placeholder="Nama playlist baru...">
+  <button class="primary" style="padding:0 16px" onclick="createPlaylist()">＋ Buat</button>
+ </div>
+ <div id="playlistList"><p class="muted">Belum ada playlist buatanmu.</p></div>
+ <div id="playlistTracks"></div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><h3>Semua Lagu</h3><span class="muted" id="count">0 TRACK</span></div>
+ <div id="songs"><p class="muted">Belum ada lagu. Tambahkan MP3 atau URL audio.</p></div>
+</section>
+<div id="status">VIBE MUSIC siap menemani harimu ✦</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<div class="player">
+ <div class="playerTop">
+  <div class="miniart" id="miniArt">♫</div>
+  <div class="trackmeta" onclick="openFull()"><b id="currentTitle">Belum ada lagu</b><small id="currentArtist">Ketuk untuk membuka pemutar</small></div>
+  <div class="playerActions">
+   <button class="smallbtn" id="favBtn" onclick="toggleFavorite()" aria-label="Favorit">♡</button>
+   <button class="playcircle" id="playBtn" onclick="togglePlay()">▶</button>
+  </div>
+ </div>
+ <input class="seek" type="range" id="progress" min="0" max="100" value="0">
+ <div class="times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+ <div class="bottomnav">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Beranda</button>
+  <button onclick="document.getElementById('songs').scrollIntoView({behavior:'smooth'})"><span>▤</span>Lagu</button>
+  <button onclick="showFavorites()"><span>♡</span>Favorit</button>
+  <button onclick="document.getElementById('files').click()"><span>＋</span>Tambah</button>
+ </div>
+</div>
+
+<div id="fullPlayer">
+ <div class="fullhead"><button class="closebtn" onclick="closeFull()">⌄</button><span>NOW PLAYING</span><button class="closebtn" onclick="toggleFavorite()">♡</button></div>
+ <div class="bigart" id="bigArt">♫</div>
+ <h2 class="fulltitle" id="fullTitle">Belum ada lagu</h2>
+ <div class="fullartist" id="fullArtist">VIBE MUSIC</div>
+ <div class="visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <input class="seek" type="range" id="fullProgress" min="0" max="100" value="0">
+ <div class="times"><span id="fullCurrent">0:00</span><span id="fullDuration">0:00</span></div>
+ <div class="fullcontrols"><button onclick="previous()">⏮</button><button class="playcircle" id="fullPlayBtn" onclick="togglePlay()">▶</button><button onclick="next()">⏭</button></div>
+ <p class="muted" style="text-align:center">VIBE MUSIC · FEEL THE MUSIC</p>
+</div>
+
+<script>
+const audio=document.getElementById('audio');
+const songsEl=document.getElementById('songs');
+const progress=document.getElementById('progress');
+const fullProgress=document.getElementById('fullProgress');
+let playlist=[],current=-1,favorites=new Set(),showFav=false;
+let coverData="",userPlaylists=[],activePlaylist=-1;
+const STORAGE_KEY="vibe_music_pro_v1";
+function saveLibrary(){
+ try{
+  const online=playlist.filter(s=>s.type==="Musik online").map(s=>({name:s.name,url:s.url,type:s.type}));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+   online,
+   favoriteKeys:[...favorites].map(i=>playlist[i]&&trackKey(playlist[i])).filter(Boolean),
+   coverData,
+   userPlaylists
+  }));
+ }catch(e){setStatus("Penyimpanan penuh. Coba gunakan gambar cover yang lebih kecil.");}
+}
+function trackKey(s){return s.name+"|"+s.type+"|"+(s.type==="Musik online"?s.url:"");}
+function restoreLibrary(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+  if(Array.isArray(saved.online)) playlist=saved.online;
+  coverData=saved.coverData||"";
+  userPlaylists=Array.isArray(saved.userPlaylists)?saved.userPlaylists:[];
+  if(coverData)applyCover(coverData);
+  window.savedFavoriteKeys=saved.favoriteKeys||[];
+  renderPlaylists();
+  render();
+ }catch(e){console.warn("Library belum dapat dipulihkan",e);}
+}
+function applyCover(src){
+ ["miniArt","bigArt"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.style.backgroundImage="url("+src+")";
+  el.style.backgroundSize="cover";
+  el.style.backgroundPosition="center";
+  el.textContent="";
+ });
+}
+
+function setStatus(msg){document.getElementById('status').textContent=msg}
+function formatTime(t){if(!Number.isFinite(t))return "0:00";return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ songsEl.innerHTML='';
+ const filtered=playlist.map((s,i)=>({...s,index:i})).filter(s=>(s.name+' '+s.type).toLowerCase().includes(q)&&(!showFav||favorites.has(s.index)));
+ document.getElementById('count').textContent=filtered.length+' TRACK';
+ if(!filtered.length){songsEl.innerHTML='<p class="muted">'+(showFav?'Belum ada lagu favorit.':'Lagu tidak ditemukan atau belum ditambahkan.')+'</p>';return}
+ filtered.forEach(s=>{
+  const row=document.createElement('div');row.className='song';
+  const art=document.createElement('div');art.className='songart';art.textContent='♫';
+  const info=document.createElement('div');info.className='songinfo';
+  const title=document.createElement('b');title.textContent=s.name;
+  const sub=document.createElement('small');sub.textContent=s.type;
+  info.append(title,sub);
+  const fav=document.createElement('button');fav.className='smallbtn'+(favorites.has(s.index)?' active':'');fav.textContent=favorites.has(s.index)?'♥':'♡';fav.onclick=()=>toggleFavorite(s.index);
+  const add=document.createElement('button');add.className='smallbtn';add.textContent='＋';add.title='Tambahkan ke playlist';
+  add.onclick=()=>{
+   if(!userPlaylists.length){setStatus('Buat playlist terlebih dahulu di bagian Playlist Saya.');return;}
+   const choice=prompt('Masukkan nomor playlist:\\n'+userPlaylists.map((p,i)=>(i+1)+'. '+p.name).join('\\n'));
+   const n=Number(choice)-1;
+   if(Number.isInteger(n)&&n>=0&&n<userPlaylists.length)addToPlaylist(s.index,n);
+  };
+  const play=document.createElement('button');play.className='smallbtn';play.textContent='▶';play.onclick=()=>playSong(s.index);
+  row.append(art,info,fav,add,play);songsEl.append(row);
+ });
+}
+function addTrack(name,url,type){playlist.push({name,url,type});render();renderPlaylists();saveLibrary();setStatus('Lagu berhasil ditambahkan.');}
+document.getElementById('files').addEventListener('change',e=>{
+ [...e.target.files].forEach(file=>addTrack(file.name.replace(/\.[^/.]+$/,''),URL.createObjectURL(file),'Musik lokal'));
+ e.target.value='';
+});
+function addOnline(){
+ const url=document.getElementById('onlineUrl').value.trim();if(!url)return alert('Masukkan URL audio terlebih dahulu.');
+ try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))throw Error();}catch(e){return alert('URL tidak valid.');}
+ addTrack('Streaming Online',url,'Musik online');document.getElementById('onlineUrl').value='';playSong(playlist.length-1);
+}
+function createPlaylist(){
+ const input=document.getElementById('playlistName');
+ const name=input.value.trim();
+ if(!name){setStatus('Tulis nama playlist terlebih dahulu.');return;}
+ userPlaylists.push({name,tracks:[]});
+ input.value='';
+ saveLibrary();renderPlaylists();
+ setStatus('Playlist "'+name+'" berhasil dibuat.');
+}
+function addToPlaylist(songIndex,playlistIndex){
+ if(songIndex<0||playlistIndex<0||!playlist[ songIndex ])return;
+ const key=trackKey(playlist[songIndex]);
+ const pl=userPlaylists[playlistIndex];
+ if(!pl.tracks.includes(key))pl.tracks.push(key);
+ saveLibrary();renderPlaylists();
+ setStatus('Lagu ditambahkan ke '+pl.name+'.');
+}
+function renderPlaylists(){
+ const host=document.getElementById('playlistList');
+ const tracksHost=document.getElementById('playlistTracks');
+ if(!host)return;
+ host.innerHTML='';tracksHost.innerHTML='';
+ if(!userPlaylists.length){host.innerHTML='<p class="muted">Belum ada playlist buatanmu.</p>';return;}
+ userPlaylists.forEach((pl,i)=>{
+  const chip=document.createElement('span');chip.className='playlist-chip';
+  const open=document.createElement('button');open.textContent=pl.name+' ('+pl.tracks.length+')';open.onclick=()=>showPlaylist(i);
+  const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Hapus playlist');del.onclick=()=>{
+   if(!confirm('Hapus playlist '+pl.name+'?'))return;
+   userPlaylists.splice(i,1);if(activePlaylist===i)activePlaylist=-1;
+   saveLibrary();renderPlaylists();
+  };
+  chip.append(open,del);host.append(chip);
+ });
+}
+function showPlaylist(i){
+ activePlaylist=i;
+ const host=document.getElementById('playlistTracks');
+ const pl=userPlaylists[i];if(!pl)return;
+ host.innerHTML='<p class="muted">'+pl.name+' · '+pl.tracks.length+' lagu tersimpan</p>';
+ const matched=pl.tracks.map(key=>playlist.findIndex(s=>trackKey(s)===key)).filter(index=>index>=0);
+ if(!matched.length){host.innerHTML+='<p class="muted">Playlist ini masih kosong. Tambahkan lagu melalui tombol + pada daftar lagu.</p>';return;}
+ matched.forEach(index=>{
+  const row=document.createElement('div');row.className='song';
+  const title=document.createElement('div');title.className='songinfo';
+  const b=document.createElement('b');b.textContent=playlist[index].name;
+  const small=document.createElement('small');small.textContent=playlist[index].type;
+  title.append(b,small);
+  const play=document.createElement('button');play.className='smallbtn';play.textContent='▶';play.onclick=()=>playSong(index);
+  row.append(title,play);host.append(row);
+ });
+}
+function playSong(i){
+ if(i<0||i>=playlist.length)return;current=i;audio.src=playlist[i].url;
+ document.getElementById('currentTitle').textContent=playlist[i].name;
+ document.getElementById('currentArtist').textContent=playlist[i].type;
+ document.getElementById('fullTitle').textContent=playlist[i].name;
+ document.getElementById('fullArtist').textContent=playlist[i].type;
+ updateFav();audio.play().then(()=>setStatus('Sedang memutar musik ✦')).catch(()=>setStatus('Audio tidak dapat diputar. Periksa file atau URL.'));
+ render();
+}
+function togglePlay(){
+ if(current===-1){if(playlist.length)playSong(0);else alert('Tambahkan lagu terlebih dahulu.');return;}
+ if(audio.paused)audio.play().catch(()=>setStatus('Gagal memutar audio.'));else audio.pause();
+}
+function next(){if(playlist.length)playSong((current+1)%playlist.length)}
+function previous(){if(playlist.length)playSong((current-1+playlist.length)%playlist.length)}
+function toggleFavorite(i=current){
+ if(i<0)return;
+ if(favorites.has(i))favorites.delete(i);else favorites.add(i);
+ updateFav();render();saveLibrary();
+}
+function updateFav(){document.getElementById('favBtn').textContent=favorites.has(current)?'♥':'♡'}
+function showFavorites(){showFav=!showFav;document.querySelector('.sectionhead h3').textContent=showFav?'Lagu Favorit':'Semua Lagu';render();document.getElementById('songs').scrollIntoView({behavior:'smooth'});setStatus(showFav?'Menampilkan lagu favorit.':'Menampilkan semua lagu.')}
+function openFull(){if(current>=0)document.getElementById('fullPlayer').classList.add('open')}
+function closeFull(){document.getElementById('fullPlayer').classList.remove('open')}
+function syncProgress(){
+ const v=audio.duration?(audio.currentTime/audio.duration)*100:0;progress.value=v;fullProgress.value=v;
+ document.getElementById('currentTime').textContent=formatTime(audio.currentTime);
+ document.getElementById('fullCurrent').textContent=formatTime(audio.currentTime);
+}
+audio.addEventListener('play',()=>{document.getElementById('playBtn').textContent='Ⅱ';document.getElementById('fullPlayBtn').textContent='Ⅱ';render()});
+audio.addEventListener('pause',()=>{document.getElementById('playBtn').textContent='▶';document.getElementById('fullPlayBtn').textContent='▶';render()});
+audio.addEventListener('ended',next);
+audio.addEventListener('timeupdate',syncProgress);
+audio.addEventListener('loadedmetadata',()=>{
+ const d=formatTime(audio.duration);document.getElementById('duration').textContent=d;document.getElementById('fullDuration').textContent=d;
+});
+function seek(v){if(audio.duration)audio.currentTime=(v/100)*audio.duration}
+progress.addEventListener('input',()=>seek(progress.value));
+fullProgress.addEventListener('input',()=>seek(fullProgress.value));
+document.getElementById('search').addEventListener('input',()=>{showFav=false;render()});
+
+document.getElementById('covers').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  coverData=reader.result;
+  applyCover(coverData);saveLibrary();
+  setStatus("Cover album berhasil dipasang.");
+ };
+ reader.readAsDataURL(file);
+ e.target.value="";
+});
+
+function syncSavedFavorites(){
+ const keys=window.savedFavoriteKeys||[];
+ playlist.forEach((s,i)=>{if(keys.includes(trackKey(s)))favorites.add(i)});
+ render();renderPlaylists();
+}
+restoreLibrary();
+syncSavedFavorites();
+
+// Keep the online playlist and favorite choices after changes.
+// Local MP3 files are intentionally not stored as temporary browser URLs;
+// choose those files again after refreshing the page.
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}</script></body>
+</html>

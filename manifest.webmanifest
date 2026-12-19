@@ -1,0 +1,8 @@
+{
+  "name": "VIBE MUSIC Luxury Edition",
+  "short_name": "VIBE MUSIC",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09070f",
+  "theme_color": "#09070f"
+}
